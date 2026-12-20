@@ -1,6 +1,6 @@
 // Offline cache: serve files from cache, refresh in the background.
-const CACHE = 'neon-attic-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'js/core.js', 'js/nib_art.js', 'js/nib_levels.js', 'js/nib.js', 'js/glim.js', 'js/menu.js',
+const CACHE = 'neon-attic-v4';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'js/core.js', 'js/nib_art.js', 'js/nib_levels.js', 'js/nib.js', 'js/glim.js', 'js/comet.js', 'js/jelly.js', 'js/menu.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

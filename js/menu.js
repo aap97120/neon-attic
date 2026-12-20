@@ -4,8 +4,6 @@
   let t = 0, sel = 0, slide = 0;
   const stars = Array.from({ length: 70 }, (_, i) => ({ x: NA.hash(i, 7) * 420, y: NA.hash(i, 8) * 110, s: NA.hash(i, 9) }));
   const SOON = [
-    { title: 'COMING SOON', genre: 'SPACE SHOOTER', colors: ['#7a5aff', '#ff8a3d'], soon: true },
-    { title: 'COMING SOON', genre: 'BLOCK PUZZLE', colors: ['#3ee08a', '#ffd23f'], soon: true },
   ];
   const cards = () => NA.games.concat(SOON);
 
@@ -81,6 +79,8 @@
       const st = NA.save.settings;
       if (NA.tapIn(4, NA.H - 18, 60, 15)) { NA.setMusicOn(!st.music); NA.sfx('select'); }
       if (NA.tapIn(68, NA.H - 18, 64, 15)) { NA.setSfxOn(!st.sfx); NA.sfx('select'); }
+      if (NA.tapIn(0, 50, 24, 90)) { if (sel > 0) { sel--; NA.sfx('select'); } return; }
+      if (NA.tapIn(NA.W - 24, 50, 24, 90)) { if (sel < n - 1) { sel++; NA.sfx('select'); } return; }
       for (let i = 0; i < n; i++) {
         const r = cardRect(i);
         if (NA.tapIn(r.x, r.y, r.w, r.h)) {
@@ -120,6 +120,11 @@
         lines.forEach((l, k) => NA.text(c, l, r.x + r.w / 2, ly + k * 7, g.soon ? '#6a5a9a' : '#fff', { align: 'center' }));
       });
       if (list[sel] && !list[sel].soon && (t >> 4) % 2 === 0) NA.text(c, 'TAP AGAIN OR PRESS A TO PLAY', NA.W / 2, 150, '#ffd23f', { align: 'center', shadow: '#000' });
+      const bob = (t >> 4) % 2;
+      const arrow = (x, ch) => { c.fillStyle = '#07051add'; c.beginPath(); c.arc(x + 4, 97, 11, 0, 7); c.fill(); c.strokeStyle = '#ffd23f'; c.beginPath(); c.arc(x + 4, 97, 11, 0, 7); c.stroke(); NA.text(c, ch, x, 90, '#ffd23f', { scale: 3 }); };
+      if (sel > 0) arrow(8 - bob, '<');
+      if (sel < list.length - 1) arrow(NA.W - 17 + bob, '>');
+      NA.text(c, (sel + 1) + ' / ' + list.length, NA.W / 2, 160, '#8a7ac8', { align: 'center' });
       const st = NA.save.settings;
       NA.ui.button(c, { x: 4, y: NA.H - 18, w: 60, h: 15, label: 'MUSIC ' + (st.music ? 'ON' : 'OFF') }, false);
       NA.ui.button(c, { x: 68, y: NA.H - 18, w: 64, h: 15, label: 'SOUNDS ' + (st.sfx ? 'ON' : 'OFF') }, false);

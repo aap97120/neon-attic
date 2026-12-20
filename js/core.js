@@ -1,7 +1,7 @@
 // Neon Attic Arcade: shared engine (screen, input, touch controls, font, sprites, audio, saves).
 'use strict';
 const NA = (window.NA = {});
-NA.VERSION = '1.1.0';
+NA.VERSION = '1.2.0';
 NA.H = 180;
 NA.W = 320;
 NA.frame = 0;
