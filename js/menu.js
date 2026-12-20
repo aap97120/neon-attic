@@ -4,7 +4,6 @@
   let t = 0, sel = 0, slide = 0;
   const stars = Array.from({ length: 70 }, (_, i) => ({ x: NA.hash(i, 7) * 420, y: NA.hash(i, 8) * 110, s: NA.hash(i, 9) }));
   const SOON = [
-    { title: 'COMING SOON', genre: 'MAZE CHASE', colors: ['#ff3d7f', '#2ec4ff'], soon: true },
     { title: 'COMING SOON', genre: 'SPACE SHOOTER', colors: ['#7a5aff', '#ff8a3d'], soon: true },
     { title: 'COMING SOON', genre: 'BLOCK PUZZLE', colors: ['#3ee08a', '#ffd23f'], soon: true },
   ];
